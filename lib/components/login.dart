@@ -1,3 +1,4 @@
+import 'package:fin_track/components/create_user.dart';
 import 'package:flutter/material.dart';
 
 class Login extends StatelessWidget {
@@ -16,7 +17,7 @@ class Login extends StatelessWidget {
           TextField(
             decoration: InputDecoration(
               labelText: 'Email',
-              hintText: "Enter your email",
+              hintText: "Digite seu email",
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8.0),
               ),
@@ -26,7 +27,7 @@ class Login extends StatelessWidget {
           TextField(
             decoration: InputDecoration(
               labelText: 'Password',
-              hintText: "Enter your secure password",
+              hintText: "Digite sua senha",
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8.0),
               ),
@@ -55,7 +56,9 @@ class Login extends StatelessWidget {
           const SizedBox(height: 16.0),
           TextButton(
             onPressed: () {
-              print("Clique aqui para criar uma conta.");
+              Navigator.push(context, 
+              MaterialPageRoute(builder: (context) => const Cadastro())
+              );
             },
             child: const Text(
               "Não possui uma conta? Clique aqui!",
