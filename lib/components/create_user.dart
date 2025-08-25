@@ -71,7 +71,7 @@ class _CadastroState extends State<Cadastro> {
             ElevatedButton(
               onPressed: () async {
                 final userService = UserService();
-                final sucesso = await userService.createUser(
+                await userService.createUser(
                   nomeController.text,
                   emailController.text,
                   passwordController.text,
