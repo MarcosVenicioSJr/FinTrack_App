@@ -23,10 +23,7 @@ class AppBarExample extends StatelessWidget {
         centerTitle: true,
         backgroundColor: Colors.deepPurple[400],
       ),
-      body: const Login(
-        email: 'usuario@email.com',
-        password: 'senha123',
-      ),
+      body: const Login(),
     );
   }
 }

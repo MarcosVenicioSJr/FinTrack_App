@@ -13,4 +13,20 @@ class UserService {
 
     return response.statusCode == 201;
   }
+
+  Future<String?> login(String email, String password) async {
+    final uri = Uri.parse("");
+
+    final response = await http.post(
+      uri,
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({'email': email, 'password': password}),
+    );
+
+    if (response.statusCode == 200) {
+      final data = jsonDecode(response.body);
+      return data['nome'];
+    }
+    return null;
+  }
 }

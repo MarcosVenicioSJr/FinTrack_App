@@ -1,3 +1,4 @@
+import 'package:fin_track/components/login.dart';
 import 'package:flutter/material.dart';
 import 'package:fin_track/services/user_service.dart';
 
@@ -71,12 +72,25 @@ class _CadastroState extends State<Cadastro> {
             ElevatedButton(
               onPressed: () async {
                 final userService = UserService();
-                await userService.createUser(
+                bool sucesso = await userService.createUser(
                   nomeController.text,
                   emailController.text,
                   passwordController.text,
                 );
-                // Trate o resultado aqui (ex: mostrar mensagem)
+
+                if (sucesso){
+                   ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text("Usuario criado com sucesso"))
+                  );
+
+                  Navigator.pushReplacement(context, 
+                  MaterialPageRoute(builder: (context) => const Login())
+                  );
+                } else {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text("Erro ao criar usuário"))
+                  );
+                }
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.deepPurple,
