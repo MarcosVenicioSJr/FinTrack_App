@@ -1,4 +1,5 @@
 import 'package:fin_track/components/create_user.dart';
+import 'package:fin_track/components/home/menu.dart';
 import 'package:fin_track/services/user_service.dart';
 import 'package:flutter/material.dart';
 
@@ -68,27 +69,10 @@ class _LoginState extends State<Login> {
                 String email = emailController.text;
                 String senha = passwordController.text;
                 final UserService userService = UserService();
-                String? nomeUsuario = await userService.login(email, senha);
+                //String? nomeUsuario = await userService.login(email, senha);
 
-                if (nomeUsuario != null) {
-                  if (context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text('Bem-vindo, $nomeUsuario!'),
-                        backgroundColor: Colors.green,
-                      ),
-                    );
-                  }
-                } else {
-                  if (context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Erro no login. Verifique suas credenciais.'),
-                        backgroundColor: Colors.red,
-                      ),
-                    );
-                  }
-                }
+               // if (nomeUsuario != null) {
+                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Menu(nomeUsuario: "Narcos")));
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.deepPurple,
