@@ -72,7 +72,7 @@ class _LoginState extends State<Login> {
                 //String? nomeUsuario = await userService.login(email, senha);
 
                // if (nomeUsuario != null) {
-                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Menu(nomeUsuario: "Narcos")));
+                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Menu(nomeUsuario: "Narcos", emailUsuario: 'narcos@gmail.com')));
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.deepPurple,

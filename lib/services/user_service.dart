@@ -14,8 +14,8 @@ class UserService {
     return response.statusCode == 201;
   }
 
-  Future<String?> login(String email, String password) async {
-    final uri = Uri.parse("");
+  Future<Map<String, String>?> login(String email, String password) async {
+    final uri = Uri.parse("http://10.0.2.2:8080/users/login");
 
     final response = await http.post(
       uri,
@@ -25,8 +25,19 @@ class UserService {
 
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);
-      return data['nome'];
+      return {'name': data['name'], 'email': data['email']};
     }
     return null;
+  }
+
+  Future<Map<String, dynamic>?> getUserData(String email) async {
+    final uri = Uri.parse("http://10.0.2.2:8080/users/login"); // ajuste a URL
+
+    //final response = await http.get(uri);
+
+    if (true) {
+      //final data = jsonDecode(response.body);
+      return {'name': "marcos", 'email': "venicio@gmail.com"};
+    }
   }
 }

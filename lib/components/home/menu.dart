@@ -1,9 +1,11 @@
+import 'package:fin_track/components/menu_card/profile.dart';
 import 'package:flutter/material.dart';
 
 class Menu extends StatelessWidget {
   final String nomeUsuario;
+  final String emailUsuario;
 
-  const Menu({super.key, required this.nomeUsuario});
+  const Menu({super.key, required this.nomeUsuario, required this.emailUsuario});
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +27,7 @@ class Menu extends StatelessWidget {
               title: 'Perfil',
               color: Colors.deepPurple,
               onTap: () {
-                // Navegar para tela de perfil
+                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Profile(emailUsuario: 'narcos@gmail.com')));
               },
             ),
             _buildMenuCard(
